@@ -1,0 +1,17 @@
+.invoice-preview-modal .ant-modal-container {
+  padding: 0;
+}
+
+.invoice-preview-modal .ant-modal-content {
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.invoice-rows-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.invoice-rows-scroll::-webkit-scrollbar {
+  display: none;
+}

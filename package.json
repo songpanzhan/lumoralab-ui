@@ -1,0 +1,53 @@
+{
+  "name": "@lumoralab/ui",
+  "version": "1.0.2",
+  "description": "Lumoralab UI - React 19 组件库（Ant Design + Tailwind CSS v4）",
+  "keywords": ["react", "react19", "ui", "components", "antd", "tailwindcss", "lumoralab"],
+  "license": "MIT",
+  "author": "songpanzhan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/songpanzhan/lumoralab-ui.git",
+    "directory": "packages/ui/react"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./dist/index.css": "./dist/index.css",
+    "./dist/index.global.js": "./dist/index.global.js",
+    "./dist/componentSchema.json": "./dist/componentSchema.json"
+  },
+  "sideEffects": ["**/*.css"],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup && tailwindcss -i src/index.css -o dist/index.css --minify && pnpm build:schema",
+    "build:css": "tailwindcss -i src/index.css -o dist/index.css --minify",
+    "build:schema": "tsx scripts/build-schema.ts"
+  },
+  "peerDependencies": {
+    "antd": "6.4.3",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "tailwindcss": "^4.3.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.20.3",
+    "typescript": "^6.0.3"
+  }
+}

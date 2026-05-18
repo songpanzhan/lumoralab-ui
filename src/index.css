@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+@import './components/_styles.css';
+
+@source './**/*.{ts,tsx}';
